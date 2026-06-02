@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd job for macOS. Preferred over cron when the machine may sleep:
+  StartCalendarInterval runs the missed job shortly after the Mac wakes.
+  Runs the briefing daily at 07:00 (change Hour/Minute below).
+
+  Install:
+    1. Edit the absolute paths below to match your checkout and venv (replace YOU / the
+       /ABSOLUTE/PATH placeholders).
+    2. cp scheduling/com.dailybriefing.agent.plist ~/Library/LaunchAgents/
+    3. launchctl load -w ~/Library/LaunchAgents/com.dailybriefing.agent.plist
+    To remove: launchctl unload ~/Library/LaunchAgents/com.dailybriefing.agent.plist
+
+  IMPORTANT: keep the log paths OUT of Desktop/Documents/Downloads. Those folders are
+  TCC-protected, so launchd cannot create the log file there and the job aborts with
+  exit code 78 (EX_CONFIG) before running. ~/Library/Logs is safe. The repo itself may
+  live on the Desktop; only the log file must be elsewhere.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.dailybriefing.agent</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/ABSOLUTE/PATH/TO/daily-briefing-agent/.venv/bin/python</string>
+        <string>-m</string>
+        <string>daily_briefing_agent.run</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/ABSOLUTE/PATH/TO/daily-briefing-agent</string>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <!-- Must be outside Desktop/Documents/Downloads (TCC) — see the note above. -->
+    <key>StandardOutPath</key>
+    <string>/Users/YOU/Library/Logs/dailybriefing.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/YOU/Library/Logs/dailybriefing.log</string>
+</dict>
+</plist>

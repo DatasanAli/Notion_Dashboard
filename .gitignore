@@ -1,0 +1,30 @@
+# Secrets — never commit
+.env
+
+# Google Calendar OAuth client secrets + per-account tokens (never commit)
+google_credentials.json
+*_client.json
+.gcal_tokens/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+.gstack/
+
+# Local runtime artifacts (not source)
+runs.jsonl*
+briefing.db
+*.log
+*.bak
+.vscode/
+
+# Local agent tooling config
+.claude/

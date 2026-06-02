@@ -1,0 +1,8 @@
+# Daily Briefing Agent — sample cron entry (Linux/macOS).
+# Runs at 07:00 local time every day. The machine must be awake at that time;
+# if it sleeps, prefer the launchd plist (macOS) which catches up on wake.
+#
+# Install with:  crontab -e   then paste the line below (edit the absolute paths).
+# Use absolute paths — cron has a minimal environment.
+
+0 7 * * * cd /ABSOLUTE/PATH/TO/daily-briefing-agent && /ABSOLUTE/PATH/TO/daily-briefing-agent/.venv/bin/python -m daily_briefing_agent.run >> /ABSOLUTE/PATH/TO/daily-briefing-agent/briefing.log 2>&1

@@ -1,0 +1,37 @@
+[project]
+name = "daily-briefing-agent"
+version = "0.1.0"
+description = "Scheduled, read-only agent that reads one Notion Tasks DB + your Google Calendar and writes a daily briefing page."
+requires-python = ">=3.11"
+dependencies = [
+    "notion-client>=3.1,<4.0",   # needs the 2025-09-03 data_sources API
+    "python-dotenv>=1.0",
+    # The summarizing agent (the one model call). Optional at runtime: --no-summary and
+    # the deterministic path don't invoke it, but it ships by default.
+    "langchain-anthropic>=1.0",
+    "langchain-core>=0.3",
+    # "Upcoming meetings" via Google Calendar (read-only OAuth). The reader uses the REST
+    # API directly via requests; google-auth provides Credentials + token refresh,
+    # google-auth-oauthlib the one-time --login flow.
+    "google-auth>=2.0",
+    "google-auth-oauthlib>=1.2",
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+tracing = ["langfuse>=3.0"]   # optional Langfuse tracing, attached at run time
+
+[project.scripts]
+daily-briefing = "daily_briefing_agent.run:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+# Only ship the package; `tests` is a flat-layout sibling, not part of the dist.
+include = ["daily_briefing_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
